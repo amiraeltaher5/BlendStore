@@ -1,0 +1,20 @@
+<div class="clock-page">
+
+  <!-- Hero -->
+  <div class="clock-hero text-center">
+    <div class="animate-fadeIn">
+      <h1 class="clock-title">Live <span>Clock</span> 🕐</h1>
+      <p class="clock-subtitle">Real-time date & time tracker</p>
+    </div>
+  </div>
+
+  <!-- Clock Card -->
+  <div class="clock-section">
+    <div class="clock-card animate-popIn">
+      <div class="clock-icon">🕐</div>
+      <h2 class="clock-time">{{ currentTime | date: 'hh:mm:ss a' }}</h2>
+      <p class="clock-date">{{ currentTime | date: 'fullDate' }}</p>
+    </div>
+  </div>
+
+</div>

@@ -1,0 +1,73 @@
+<header>
+  <!-- Navbar -->
+  <nav class="navbar navbar-expand-lg navbar-dark" style="background: linear-gradient(135deg, #1a0a00, #3d1f00);">
+    <div class="container-fluid px-4">
+      <a class="navbar-brand d-flex align-items-center gap-1" routerLink="/home">
+        <span class="fw-bold" style="color: #c8860a; font-size: 1.4rem;">BlendStore</span>
+        <span style="font-size: 1.5rem; line-height: 1;">☕</span>
+      </a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="navbarNav">
+        <ul class="navbar-nav ms-auto gap-2">
+          <li class="nav-item">
+            <a class="nav-link text-white fw-semibold" routerLink="/home" routerLinkActive="active-link">🏠 Home</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link text-white fw-semibold" routerLink="/products" routerLinkActive="active-link">🛒 Products</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link text-white fw-semibold" routerLink="/about" routerLinkActive="active-link">ℹ️ About</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link text-white fw-semibold" routerLink="/contact" routerLinkActive="active-link">📞 Contact</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link text-white fw-semibold" routerLink="/profile" routerLinkActive="active-link">👤 Profile</a>
+          </li>
+          <!-- Task 3 Day 5: Clock Route -->
+          <li class="nav-item">
+            <a class="nav-link text-white fw-semibold" routerLink="/clock" routerLinkActive="active-link">🕐 Clock</a>
+          </li>
+          <!-- Task 4 Day 5: Search Route -->
+          <li class="nav-item">
+            <a class="nav-link text-white fw-semibold" routerLink="/products-list" routerLinkActive="active-link">🔍 Search</a>
+          </li>
+          <!-- Task 5 Day 6: API Search Route -->
+          <li class="nav-item">
+            <a class="nav-link text-white fw-semibold" routerLink="/search-products" routerLinkActive="active-link">🌐 API Search</a>
+          </li>
+        </ul>
+
+        <div class="ms-3 d-flex gap-2">
+          <!-- Task 4 Day 6: Navbar Conditions - لو logged in يظهر Logout، لو مش logged in يظهر Login و Register -->
+          @if (authService.isLoggedIn()) {
+            <button class="btn btn-outline-danger btn-sm fw-bold"
+                    (click)="authService.logout()">
+              Logout 🚪
+            </button>
+          } @else {
+            <a routerLink="/login" class="btn btn-outline-warning btn-sm fw-bold">Login</a>
+            <a routerLink="/register" class="btn btn-warning btn-sm fw-bold">Sign Up</a>
+          }
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Banner -->
+  <div class="banner position-relative">
+    <img src="https://images.unsplash.com/photo-1501339847302-ac426a4a7cbb?w=1600&q=80"
+         alt="BlendStore Banner"
+         class="w-100"
+         style="height: 400px; object-fit: cover; filter: brightness(0.5);" />
+    <div class="position-absolute top-50 start-50 translate-middle text-center text-white">
+      <h1 class="fw-bold display-4 d-flex align-items-center justify-content-center gap-2">
+        BlendStore <span style="font-size: 2.5rem; line-height: 1;">☕</span>
+      </h1>
+      <p class="fs-5 opacity-75">Your Premium Beverage Destination</p>
+      <button class="btn btn-warning fw-bold px-4 py-2 mt-2">Shop Now</button>
+    </div>
+  </div>
+</header>

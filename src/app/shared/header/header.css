@@ -1,0 +1,18 @@
+nav.navbar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 1000;
+  width: 100%;
+}
+
+.banner {
+  margin-top: 56px;
+}
+
+.active-link {
+  color: #c8860a !important;
+  font-weight: bold;
+  border-bottom: 2px solid #c8860a;
+}

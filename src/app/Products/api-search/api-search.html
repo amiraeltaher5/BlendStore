@@ -1,0 +1,57 @@
+<div class="container my-4">
+
+  <h2 class="fw-bold mb-4" style="color: #3d1f00;">🔍 Search Products from API</h2>
+
+  <!-- Task 5: Search Input + Button -->
+  <div class="d-flex gap-3 mb-4">
+    <input type="text"
+           class="form-control"
+           placeholder="Search for a product..."
+           [(ngModel)]="searchTerm"
+           (keyup.enter)="search()" />
+    <button class="btn fw-bold px-4"
+            style="background: linear-gradient(135deg, #c8860a, #f0a500); color: white;"
+            (click)="search()">
+      Search 🔍
+    </button>
+  </div>
+
+  <!-- Loading -->
+  @if (isLoading) {
+    <div class="text-center py-5">
+      <div class="spinner-border" style="color: #c8860a;" role="status">
+        <span class="visually-hidden">Loading...</span>
+      </div>
+      <p class="mt-2 text-muted">Searching...</p>
+    </div>
+  }
+
+  <!-- Results -->
+  @if (!isLoading && hasSearched) {
+    <div class="row g-4">
+      @for (product of searchResults; track product.id) {
+        <div class="col-12 col-md-6 col-lg-4">
+          <div class="card h-100 border-0 shadow-sm rounded-4">
+            <img [src]="product.images[0]" [alt]="product.title"
+                 class="card-img-top"
+                 style="height: 220px; object-fit: cover;" />
+            <div class="card-body d-flex flex-column p-3">
+              <h5 class="card-title fw-bold mb-1" style="color: #3d1f00;">
+                {{ product.title }}
+              </h5>
+              <p class="text-muted small mb-2">{{ product.category?.name }}</p>
+              <span class="fw-bold fs-5 mt-auto" style="color: #c8860a;">
+                {{ product.price | currency: 'USD' }}
+              </span>
+            </div>
+          </div>
+        </div>
+      } @empty {
+        <div class="text-center text-danger p-3">
+          No Products Found for "{{ searchTerm }}"
+        </div>
+      }
+    </div>
+  }
+
+</div>

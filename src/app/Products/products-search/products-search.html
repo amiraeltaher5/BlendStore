@@ -1,0 +1,26 @@
+<div class="search-page">
+
+  <!-- Results -->
+  <div class="row g-4">
+    @for (product of filteredProducts; track product.id) {
+      <div class="col-12 col-md-6 col-lg-4">
+        <div class="card h-100 border-0 shadow-sm rounded-4">
+          <img [src]="product.img" [alt]="product.name"
+               class="card-img-top"
+               style="height: 200px; object-fit: cover;" />
+          <div class="card-body">
+            <h5 class="card-title fw-bold" style="color: #3d1f00;">
+              {{ product.name | titlecase }}
+            </h5>
+            <p class="fw-bold" style="color: #c8860a;">
+              {{ product.price | currency: 'EGP ' }}
+            </p>
+          </div>
+        </div>
+      </div>
+    } @empty {
+      <div class="text-center text-danger p-3">No Products Found</div>
+    }
+  </div>
+
+</div>

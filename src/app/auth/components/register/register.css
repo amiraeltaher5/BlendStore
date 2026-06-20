@@ -1,0 +1,148 @@
+.register-page {
+  min-height: 100vh;
+  background-color: #f8f4f0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 40px 20px;
+}
+
+.register-container {
+  background: white;
+  border-radius: 20px;
+  padding: 40px;
+  width: 500px;
+  max-width: 100%;
+  box-shadow: 0 10px 40px rgba(200, 134, 10, 0.2);
+  border: 1px solid rgba(200, 134, 10, 0.2);
+}
+
+.register-title {
+  color: #3d1f00;
+  font-weight: 900;
+  margin-bottom: 5px;
+}
+
+.register-subtitle {
+  color: #c8860a;
+  margin-bottom: 30px;
+}
+
+.form-group {
+  margin-bottom: 20px;
+}
+
+.form-group label {
+  display: block;
+  color: #3d1f00;
+  font-weight: bold;
+  margin-bottom: 8px;
+}
+
+.form-control {
+  border: 2px solid rgba(200, 134, 10, 0.2);
+  border-radius: 10px;
+  padding: 12px 15px;
+  transition: all 0.3s ease;
+}
+
+.form-control:focus {
+  border-color: #c8860a;
+  box-shadow: 0 0 10px rgba(200, 134, 10, 0.2);
+}
+
+.btn-add {
+  background: transparent;
+  border: 2px dashed #c8860a;
+  color: #c8860a;
+  padding: 8px 20px;
+  border-radius: 10px;
+  font-weight: bold;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  margin-top: 5px;
+}
+
+.btn-add:hover {
+  background: rgba(200, 134, 10, 0.1);
+}
+
+.btn-remove {
+  background: #dc3545;
+  border: none;
+  color: white;
+  padding: 8px 15px;
+  border-radius: 10px;
+  font-weight: bold;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  white-space: nowrap;
+}
+
+.btn-remove:hover {
+  background: #bb2d3b;
+}
+
+.btn-register {
+  background: linear-gradient(135deg, #c8860a, #f0a500);
+  border: none;
+  color: white;
+  padding: 12px 30px;
+  border-radius: 50px;
+  font-weight: bold;
+  cursor: pointer;
+  flex: 1;
+  transition: all 0.3s ease;
+  box-shadow: 0 5px 15px rgba(200, 134, 10, 0.4);
+}
+
+.btn-register:hover:not(:disabled) {
+  transform: translateY(-3px);
+  box-shadow: 0 10px 25px rgba(200, 134, 10, 0.6);
+}
+
+.btn-register:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.btn-reset {
+  background: transparent;
+  border: 2px solid #dc3545;
+  color: #dc3545;
+  padding: 12px 30px;
+  border-radius: 50px;
+  font-weight: bold;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.btn-reset:hover {
+  background: #dc3545;
+  color: white;
+}
+
+.user-card {
+  margin-top: 30px;
+  background: linear-gradient(135deg, #1a0a00, #3d1f00);
+  border-radius: 15px;
+  padding: 25px;
+  color: white;
+  animation: fadeIn 0.5s ease;
+}
+
+.user-card h4 {
+  color: #c8860a;
+  font-weight: bold;
+  margin-bottom: 15px;
+}
+
+.user-card p {
+  margin-bottom: 8px;
+  color: rgba(255, 255, 255, 0.9);
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}

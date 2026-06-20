@@ -1,0 +1,53 @@
+<!-- Modal Mode: لما بيتفتح من الـ Parent -->
+@if (product) {
+  <div class="modal-overlay" (click)="closeDetails()">
+    <div class="modal-box" (click)="$event.stopPropagation()">
+
+      <div class="text-center mb-3">
+        <img [src]="product.img" [alt]="product.name"
+             class="rounded-3 w-100"
+             style="height: 220px; object-fit: cover;" />
+      </div>
+
+      <h4 class="fw-bold mb-1" style="color: #c8860a;">{{ product.name }}</h4>
+      <p class="text-muted small mb-3">Premium quality beverage</p>
+
+      <ul class="list-group list-group-flush mb-3">
+        <li class="list-group-item">💰 Price: {{ product.price | currency: 'EGP ' }}</li>
+        <li class="list-group-item">📦 Quantity: {{ product.quantity }}</li>
+        <li class="list-group-item">🏷️ Category ID: {{ product.categoryId }}</li>
+      </ul>
+
+      <button class="btn btn-danger fw-bold w-100" (click)="closeDetails()">
+        ✖ Close Details
+      </button>
+
+    </div>
+  </div>
+}
+
+<!-- Task 5: Route Mode لما بييجي من ـ URL /products/:id -->
+@if (routeProduct) {
+  <div class="container my-4">
+    <div class="card shadow-lg p-4" style="border: 2px solid #c8860a; border-radius: 15px; max-width: 600px; margin: auto;">
+
+      <img [src]="routeProduct.img" [alt]="routeProduct.name"
+           class="rounded-3 w-100 mb-3"
+           style="height: 300px; object-fit: cover;" />
+
+      <h3 class="fw-bold mb-1" style="color: #c8860a;">{{ routeProduct.name }}</h3>
+      <p class="text-muted mb-3">Premium quality beverage</p>
+
+      <ul class="list-group list-group-flush mb-4">
+        <li class="list-group-item">💰 Price: {{ routeProduct.price | currency: 'EGP ' }}</li>
+        <li class="list-group-item">📦 Quantity: {{ routeProduct.quantity }}</li>
+        <li class="list-group-item">🏷️ Category ID: {{ routeProduct.categoryId }}</li>
+      </ul>
+
+      <button class="btn btn-warning fw-bold w-100" (click)="back()">
+        ← Back To Products
+      </button>
+
+    </div>
+  </div>
+}

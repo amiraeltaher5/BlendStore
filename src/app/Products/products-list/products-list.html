@@ -1,0 +1,20 @@
+
+<div class="container my-4">
+
+  <h2 class="fw-bold mb-4" style="color: #3d1f00;">🔍 Search Products</h2>
+
+  <!-- Search Input - Parent بيبعت الـ searchTerm للـ Child -->
+  <div class="mb-4">
+    <input type="text"
+           class="form-control"
+           placeholder="🔍 Search by product name..."
+           [(ngModel)]="searchTerm" />
+  </div>
+
+  <!-- Task 4: Child Component بيستقبل الـ @Input ويستخدم ngOnChanges -->
+  <app-products-search
+    [searchTerm]="searchTerm" 
+    [allProducts]="allProducts">
+  </app-products-search>
+
+</div>

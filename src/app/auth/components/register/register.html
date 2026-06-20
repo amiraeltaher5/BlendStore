@@ -1,0 +1,151 @@
+<div class="register-page">
+  <div class="register-container">
+    <h2 class="register-title">Create Account ☕</h2>
+    <p class="register-subtitle">Join BlendStore Family</p>
+
+    <form [formGroup]="registerForm" (ngSubmit)="register()">
+
+      <!-- Full Name -->
+      <div class="form-group">
+        <label>Full Name</label>
+        <input type="text"
+               class="form-control"
+               
+               formControlName="fullName"
+               placeholder="Enter your full name..."
+               [class.is-valid]="fullName?.valid && fullName?.touched"
+               [class.is-invalid]="fullName?.invalid && fullName?.touched" />
+        @if (fullName?.invalid && fullName?.touched) {
+          @if (fullName?.errors?.['required']) {
+            <div class="invalid-feedback">Full Name is required.</div>
+          }
+          @if (fullName?.errors?.['minlength']) {
+            <div class="invalid-feedback">Full Name must be at least 5 characters.</div>
+          }
+        }
+        @if (fullName?.valid && fullName?.touched) {
+          <div class="valid-feedback">Full Name is valid ✓</div>
+        }
+      </div>
+
+      <!-- Email -->
+      <div class="form-group">
+        <label>Email</label>
+        <input type="email"
+               class="form-control"
+               formControlName="email"
+               placeholder="Enter your email..."
+               [class.is-valid]="email?.valid && email?.touched"
+               [class.is-invalid]="email?.invalid && email?.touched" />
+        @if (email?.invalid && email?.touched) {
+          @if (email?.errors?.['required']) {
+            <div class="invalid-feedback">Email is required.</div>
+          }
+          @if (email?.errors?.['email'] || email?.errors?.['pattern']) {
+            <div class="invalid-feedback">Please enter a valid email address.</div>
+          }
+        }
+        @if (email?.valid && email?.touched) {
+          <div class="valid-feedback">Email is valid ✓</div>
+        }
+      </div>
+
+      <!-- Mobiles - Dynamic Form -->
+      <div class="form-group">
+        <label>Mobile Number</label>
+        @for (mobile of mobiles.controls; track $index) {
+          <div class="d-flex gap-2 mb-2">
+            <div class="flex-grow-1">
+              <input type="text"
+                     class="form-control"
+                     [formControl]="$any(mobile)"
+                     placeholder="01XXXXXXXXX"
+                     [class.is-valid]="mobile.valid && mobile.touched"
+                     [class.is-invalid]="mobile.invalid && mobile.touched" />
+              @if (mobile.invalid && mobile.touched) {
+                @if (mobile.errors?.['required']) {
+                  <div class="invalid-feedback">Mobile number is required.</div>
+                }
+                @if (mobile.errors?.['pattern']) {
+                  <div class="invalid-feedback">Please enter a valid Egyptian mobile number.</div>
+                }
+              }
+              @if (mobile.valid && mobile.touched) {
+                <div class="valid-feedback">Mobile is valid ✓</div>
+              }
+            </div>
+            @if ($index > 0) {
+              <button type="button" class="btn-remove" (click)="removeMobile($index)">✕ Remove</button>
+            }
+          </div>
+        }
+        <button type="button" class="btn-add" (click)="addMobile()">+ Add Another Mobile</button>
+      </div>
+
+      <!-- Password -->
+      <div class="form-group">
+        <label>Password</label>
+        <input type="password"
+               class="form-control"
+               formControlName="password"
+               placeholder="Enter your password..."
+               [class.is-valid]="password?.valid && password?.touched"
+               [class.is-invalid]="password?.invalid && password?.touched" />
+        @if (password?.invalid && password?.touched) {
+          @if (password?.errors?.['required']) {
+            <div class="invalid-feedback">Password is required.</div>
+          }
+          @if (password?.errors?.['minlength']) {
+            <div class="invalid-feedback">Password must be at least 6 characters.</div>
+          }
+        }
+        @if (password?.valid && password?.touched) {
+          <div class="valid-feedback">Password is valid ✓</div>
+        }
+      </div>
+
+      <!-- Confirm Password -->
+      <div class="form-group">
+        <label>Confirm Password</label>
+        <input type="password"
+               class="form-control"
+               formControlName="confirmPassword"
+               placeholder="Confirm your password..."
+               [class.is-valid]="confirmPassword?.valid && confirmPassword?.touched && !registerForm.errors?.['passwordMismatch']"
+               [class.is-invalid]="confirmPassword?.touched && registerForm.errors?.['passwordMismatch']" />
+        @if (confirmPassword?.touched && registerForm.errors?.['passwordMismatch']) {
+          <div class="invalid-feedback">Passwords do not match.</div>
+        }
+        @if (confirmPassword?.valid && confirmPassword?.touched && !registerForm.errors?.['passwordMismatch']) {
+          <div class="valid-feedback">Passwords match ✓</div>
+        }
+      </div>
+
+      <!-- Buttons -->
+      <div class="d-flex gap-3 mt-4">
+        <button type="submit"
+                class="btn-register"
+                [disabled]="registerForm.invalid">
+          Register 🚀
+        </button>
+        <button type="button"
+                class="btn-reset"
+                (click)="reset()">
+          Reset 🔄
+        </button>
+      </div>
+
+    </form>
+
+    <!-- Registered User Card -->
+    @if (registeredUser) {
+      <div class="user-card">
+        <h4>✅ Registration Successful!</h4>
+        <p><strong>Name:</strong> {{ registeredUser.fullName }}</p>
+        <p><strong>Email:</strong> {{ registeredUser.email }}</p>
+        <p><strong>Mobile:</strong> {{ registeredUser.mobiles[0] }}</p>
+      </div>
+    }
+
+  </div>
+</div>

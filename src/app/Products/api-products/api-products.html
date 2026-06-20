@@ -1,0 +1,41 @@
+<div class="px-2 pt-3">
+
+  <h4 class="fw-bold mb-4" style="color: #3d1f00;">🌐 Products from API</h4>
+
+  <!-- Loading Spinner -->
+  @if (isLoading) {
+    <div class="text-center py-5">
+      <div class="spinner-border" style="color: #c8860a;" role="status">
+        <span class="visually-hidden">Loading...</span>
+      </div>
+      <p class="mt-2 text-muted">Loading products...</p>
+    </div>
+  }
+
+  <!-- Task 1 Day 6: عرض المنتجات من الـ API -->
+  @if (!isLoading) {
+    <div class="row g-4">
+      @for (product of apiProducts; track product.id) {
+        <div class="col-12 col-md-6 col-lg-4">
+          <div class="card h-100 border-0 shadow-sm rounded-4">
+            <img [src]="product.images[0]" [alt]="product.title"
+                 class="card-img-top"
+                 style="height: 220px; object-fit: cover;" />
+            <div class="card-body d-flex flex-column p-3">
+              <h5 class="card-title fw-bold mb-1" style="color: #3d1f00;">
+                {{ product.title }}
+              </h5>
+              <p class="text-muted small mb-2">{{ product.category?.name }}</p>
+              <span class="fw-bold fs-5 mt-auto" style="color: #c8860a;">
+                {{ product.price | currency: 'USD' }}
+              </span>
+            </div>
+          </div>
+        </div>
+      } @empty {
+        <div class="text-center text-danger p-3">No Products Found</div>
+      }
+    </div>
+  }
+
+</div>

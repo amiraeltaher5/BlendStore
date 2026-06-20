@@ -1,0 +1,200 @@
+.about-page {
+  overflow: hidden;
+}
+
+/* Hero */
+.about-hero {
+  background: linear-gradient(135deg, #1a0a00 0%, #3d1f00 50%, #6f4e37 100%);
+  padding: 80px 20px;
+  position: relative;
+  overflow: hidden;
+}
+
+.about-title {
+  font-size: 3rem;
+  font-weight: 900;
+  color: white;
+  margin-bottom: 15px;
+}
+
+.about-title span {
+  color: #c8860a;
+  text-shadow: 0 0 20px rgba(200, 134, 10, 0.6);
+}
+
+.about-subtitle {
+  font-size: 1.2rem;
+  color: rgba(255, 255, 255, 0.8);
+}
+
+/* Story Section */
+.story-section {
+  display: flex;
+  align-items: center;
+  gap: 40px;
+  padding: 60px 40px;
+  background-color: #f8f4f0;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+.story-card {
+  max-width: 450px;
+}
+
+.story-icon {
+  font-size: 3rem;
+  margin-bottom: 15px;
+}
+
+.story-card h2 {
+  color: #3d1f00;
+  font-weight: 900;
+  font-size: 2rem;
+  margin-bottom: 15px;
+}
+
+.story-card p {
+  color: #666;
+  font-size: 1.1rem;
+  line-height: 1.8;
+}
+
+.story-image img {
+  width: 400px;
+  height: 300px;
+  object-fit: cover;
+  border-radius: 20px;
+  box-shadow: 0 10px 30px rgba(200, 134, 10, 0.3);
+  border: 3px solid #c8860a;
+}
+
+/* Stats Section */
+.stats-section {
+  display: flex;
+  justify-content: center;
+  gap: 40px;
+  padding: 60px 20px;
+  background: linear-gradient(135deg, #1a0a00, #3d1f00);
+  flex-wrap: wrap;
+}
+
+.stat-item {
+  text-align: center;
+}
+
+.stat-number {
+  font-size: 3.5rem;
+  font-weight: 900;
+  color: #c8860a;
+  text-shadow: 0 0 20px rgba(200, 134, 10, 0.5);
+}
+
+.stat-label {
+  font-size: 1rem;
+  color: rgba(255, 255, 255, 0.8);
+  margin-top: 5px;
+}
+
+/* Team Section */
+.team-section {
+  padding: 60px 20px;
+  background-color: #f8f4f0;
+  text-align: center;
+}
+
+.section-title {
+  font-size: 2rem;
+  font-weight: 900;
+  color: #3d1f00;
+  margin-bottom: 40px;
+}
+
+.team-grid {
+  display: flex;
+  gap: 30px;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+
+.team-card {
+  background: white;
+  border-radius: 20px;
+  padding: 30px;
+  width: 200px;
+  box-shadow: 0 5px 20px rgba(200, 134, 10, 0.15);
+  border: 1px solid rgba(200, 134, 10, 0.2);
+  transition: all 0.3s ease;
+}
+
+.team-card:hover {
+  transform: translateY(-10px);
+  box-shadow: 0 15px 40px rgba(200, 134, 10, 0.3);
+}
+
+.team-avatar {
+  font-size: 3.5rem;
+  margin-bottom: 15px;
+}
+
+.avatar-img {
+  width: 80px;
+  height: 80px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 3px solid #c8860a;
+  animation: pulse 2s infinite;
+}
+
+.team-card h3 {
+  color: #3d1f00;
+  font-weight: bold;
+  font-size: 1rem;
+  margin-bottom: 5px;
+}
+
+.team-card p {
+  color: #c8860a;
+  font-size: 0.85rem;
+}
+
+/* Animations */
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(30px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes slideLeft {
+  from { opacity: 0; transform: translateX(-60px); }
+  to { opacity: 1; transform: translateX(0); }
+}
+
+@keyframes slideRight {
+  from { opacity: 0; transform: translateX(60px); }
+  to { opacity: 1; transform: translateX(0); }
+}
+
+@keyframes slideUp {
+  from { opacity: 0; transform: translateY(50px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes popIn {
+  from { opacity: 0; transform: scale(0.5); }
+  to { opacity: 1; transform: scale(1); }
+}
+
+@keyframes pulse {
+  0% { box-shadow: 0 0 0 0 rgba(200, 134, 10, 0.5); }
+  70% { box-shadow: 0 0 0 15px rgba(200, 134, 10, 0); }
+  100% { box-shadow: 0 0 0 0 rgba(200, 134, 10, 0); }
+}
+
+.animate-fadeIn { animation: fadeIn 1s ease forwards; }
+.animate-slideLeft { animation: slideLeft 1s ease forwards; }
+.animate-slideRight { animation: slideRight 1s ease 0.3s forwards; opacity: 0; }
+.animate-slideUp { animation: slideUp 0.8s ease forwards; }
+.animate-popIn { animation: popIn 0.6s ease forwards; }
+.delay-1 { animation-delay: 0.2s; opacity: 0; }
+.delay-2 { animation-delay: 0.4s; opacity: 0; }
+.delay-3 { animation-delay: 0.6s; opacity: 0; }

@@ -1,0 +1,33 @@
+<div class="container my-4">
+  <div class="profile-card text-center">
+
+    <!--animation -->
+    <div class="profile-img-wrapper">
+      <img [src]="user.image" [alt]="user.name" class="profile-img" />
+    </div>
+
+    <!-- بيانات اليوزر -->
+    <h4 class="fw-bold mb-1" style="color: #c8860a;">{{ user.name }}</h4>
+    <p class="text-muted mb-1">📧 {{ user.email }}</p>
+    <p class="text-muted mb-3">📞 {{ user.phone }}</p>
+
+    <!-- التاريخ الحالي -->
+    <!-- Task 3 date pipe -->
+    <span class="badge mb-3" style="background-color: #c8860a; font-size: 0.9rem;">
+      📅 {{ currentDate | date: 'fullDate' }}
+    </span>
+
+    <!-- رقم الكريدت كارد -->
+    <div class="credit-card-box">
+      <small class="opacity-75 d-block mb-2">💳 Credit Card</small>
+      <!-- Task  credit card custom pipe -->
+     <!-- {{ user.creditCard | creditCard }}   -->
+
+      <!-- Bonus يخفي كل الأرقام غير آخر 4 -->
+      <p class="fw-bold mb-0" style="letter-spacing: 3px; font-size: 1.1rem;">
+        {{ user.creditCard | creditCard: true }}
+      </p>
+    </div>
+
+  </div>
+</div>
